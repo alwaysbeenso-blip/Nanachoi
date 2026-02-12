@@ -1,0 +1,95 @@
+HTML
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>공문서 작성 도구</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background: #f0f0f0; padding: 20px; }
+        .paper { 
+            width: 210mm; min-height: 297mm; padding: 20mm; 
+            margin: auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column;
+        }
+        header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .org-name { font-size: 28px; font-weight: bold; letter-spacing: 5px; outline: none; }
+        
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .info-table td { padding: 5px; border-bottom: 1px dotted #ccc; font-size: 14px; }
+        .label { width: 80px; font-weight: bold; }
+
+        .subject { font-size: 18px; font-weight: bold; margin: 20px 0; border-bottom: 1px solid #000; padding-bottom: 5px; }
+        .content { flex-grow: 1; min-height: 400px; line-height: 1.8; font-size: 15px; outline: none; white-space: pre-wrap; }
+
+        footer { text-align: center; margin-top: 50px; }
+        .chief-stamp { font-size: 24px; font-weight: bold; border: 3px solid red; color: red; padding: 10px 20px; display: inline-block; border-radius: 5px; }
+
+        .toolbar { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; font-weight: bold; }
+        button:hover { background: #0056b3; }
+
+        @media print {
+            .toolbar { display: none; }
+            body { background: white; padding: 0; }
+            .paper { box-shadow: none; margin: 0; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="toolbar">
+    <button onclick="window.print()">PDF 저장 / 인쇄</button>
+    <button onclick="resetForm()">초기화</button>
+</div>
+
+<div class="paper" id="document">
+    <header>
+        <div class="org-name" contenteditable="true">기 관 명 을 입 력 하 세 요</div>
+    </header>
+
+    <table class="info-table">
+        <tr>
+            <td class="label">수 신 :</td>
+            <td contenteditable="true">수신처 참조</td>
+            <td class="label">발 신 :</td>
+            <td contenteditable="true">발신부서명</td>
+        </tr>
+        <tr>
+            <td class="label">문서번호 :</td>
+            <td contenteditable="true">제 2026-001호</td>
+            <td class="label">시행일자 :</td>
+            <td contenteditable="true">2026. 02. 12.</td>
+        </tr>
+    </table>
+
+    <div class="subject" contenteditable="true">제목: 공문서 제목을 입력하세요.</div>
+
+    <div class="content" contenteditable="true">
+1. 귀 기관의 무궁한 발전을 기원합니다.
+
+2. 관련: (근거 문서 또는 관련 규정 기술)
+
+3. 위 호와 관련하여 다음과 같이 요청(협조)하오니 검토하여 주시기 바랍니다.
+
+   가. 목적: 
+   나. 일시 및 장소: 
+   다. 대상: 
+
+4. 기타 문의사항은 담당자(010-XXXX-XXXX)에게 연락 바랍니다. 끝.
+    </div>
+
+    <footer>
+        <div class="chief-stamp" contenteditable="true">기 관 장 직 인</div>
+    </footer>
+</div>
+
+<script>
+    function resetForm() {
+        if(confirm("작성 중인 내용이 초기화됩니다. 계속하시겠습니까?")) {
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>
